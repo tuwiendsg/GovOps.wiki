@@ -13,12 +13,12 @@ to interact with software-defined IoT cloud systems in a conceptually centralize
 fashion, without explicitly worrying about the underlying IoT gateways or other IoT devices.
 
 Internally, the governance controller
-comprises several microservices. These are independently deployable services that expose REST API.
+comprises several cloud-based microservices. These are independently deployable services that expose REST APIs.
 These services are mainly implemented in Java and Scala programming languages and they rely on proven 
-technologies such as Spring Boot (Actuator) to define and manage exposed APIs. Most important services
+technologies such as Spring Boot (Actuator) to define and manage exposed APIs. These APIs are used by the operational governance processes, e.g., to invoke a governance capabilit, and by the IoT gateways, e.g., to obtain a new capability. Most important services
 include:[DeploymentManager and ProfileManager](/tuwiendsg/GovOps/tree/master/rtGovOps-controller/manager),
 [APIManager and GovernanceScopeCoordinator](/tuwiendsg/GovOps/tree/master/rtGovOps-controller/apimanager) as well as the [ImageBuilder](/tuwiendsg/GovOps/tree/master/rtGovOps-controller/builder) and the [DependencyManager](/tuwiendsg/GovOps/tree/master/rtGovOps-controller/dms).
 
 ### <a name="agents"></a> The rtGovOps agents
 
-TODO
+The [rtGovOps agents](/tuwiendsg/GovOps/tree/master/rtGovOps-agents) run inside IoT gateways. Generally, they support the controller to deploy, execute/invoke and manage the available governance capabilities. Since these gateways usually have constrained resources such as available memory and computing power, the agents are implemented as a light-weight Shell scripts. The ProvisioningAgent and the Profiler are realized as stand alone components with a well-defined lifecycle. Currently they are periodically executed by the OS or Linux Userland (e.g., BusyBox) as Cron Jobs and they mostly perform the tasks issued by the controller, inside the devices. Additionally, rtGovOps provides a GovernanceAgent. It comprises a generic part (a.k.a the Mapper) and a preinstalled governance capabilities such as the cManager. 
