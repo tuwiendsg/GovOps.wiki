@@ -2,7 +2,7 @@ The rtGovOps is a runtime framework for governance and operations in software-de
 * [The rtGovOps controller](#controller)
 * [The rtGovOps agents](#agents).
 
-Additionally, this repository contains a virtualized testbed for software-defined IoT cloud systems and several demo applications.
+Additionally, this repository contains a _virtualized testbed_ for software-defined IoT cloud systems and several _demo applications_.
 
 ## <a name="controller"></a> The rtGovOps controller
 
