@@ -11,7 +11,8 @@ This page describes the events which are produced by the rtGovOps framework and 
 ##### Currently available events:
 * Event - A general event type used as base class for all GovOps events. All the events must extend it.
 * NewGatewayEvent - This event is triggered when a new gateway registers with rtGovOps. It delivers the currently available information associated with the gateway.
-* GoneGatewayEvent - This event is triggered when a gateway gets disconnected form rtGovOps.
-* 
+* GoneGatewayNormalEvent - This event is triggered when a gateway gets disconnected form rtGovOps.
+* GoneGatewayErrorEvent - This event is triggered when a gateway gets disconnected form rtGovOps and submits an error status.
+* GoneGatewayUnresponsiveEvent - This event is triggered when a gateway is not responding to the requests.
 
 
