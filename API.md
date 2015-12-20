@@ -26,3 +26,41 @@ The GovOps framework also supports working with generic _governance scopes_ in o
 * _predicats_ - The predicates are specified by supplying key/value pairs that need to be present in devices meta-data. As shown in the following example multiple key/value pair can be provided, by concatenating them with "&"  
 `type=FM5300&location=golfcourse-1`.
 * The rest of the path parameters have the same meaning as described in the previous section.
+
+
+### Working with uncertainty-aware GovOps APIs
+GovOps supports configuring API invocations (to the underlying gateways) with uncertainty information.
+To configure a specific governance process with uncertainty considerations, you can do the following:
+
+    POST ... /APIManager/governanceScope/setProcessProps/{procId}
+    and pass the configuration parameters in body as JSON
+
+This should be called at the begging of each governance process and it will create a statefull configuration for the process with `pocId`, so that it can be reused for the subsequent requests by that process (See below how to pass the process ID).
+
+The configuration should be passed in the body as JSON and the following options are available:
+
+    casheEnabled = "false";
+    tolerate_fault_percentage  = "50";
+    volume_per_circuit = "20";
+    run_in_isolation = "true";
+    fallback = "0";
+    time_before_fallback = "1000";
+    degree_parallelism = "200";
+    keep_alive = "5";
+
+If the parameter is not specified a default value will be used.
+
+Rough governance scopes are used to support working with governance scopes under uncertainty (e.g., missing data). GovOps implements a custom algorithm to handle the data-related uncertainty. The most important configuration options are:
+
+    missing_data = "arrtName1=[?|*|-][&|OR]arrtName2=[?|*|-][&|OR] ..."
+    selection_strategy = "pessimistic|optimistic"
+
+which should be passed for each request that needs to calculate a governance scope. For example, one can invoke
+
+    POST ... APIManager/governanceScope/invokeScope/{procId}/{query}/{capaId}/{method}
+    passing the above config parameters in body as JSON 
+
+
+The procId is the aforementioned process ID and the other parameters are the same as described in the previous section.
+
+
