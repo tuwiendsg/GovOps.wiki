@@ -52,7 +52,7 @@ If the parameter is not specified a default value will be used.
 
 Rough governance scopes are used to support working with governance scopes under uncertainty (e.g., missing data). GovOps implements a custom algorithm to handle the data-related uncertainty. The most important configuration options are:
 
-    missing_data = "arrtName1=[?|*|-][&|OR]arrtName2=[?|*|-][&|OR] ..."
+    missing_data = "arrtName1=[?|*|-] & arrtName2=[?|*|-] [&] ..."
     selection_strategy = "pessimistic|optimistic"
 
 which should be passed for each request that needs to calculate a governance scope. For example, one can invoke
