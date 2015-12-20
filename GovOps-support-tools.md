@@ -42,7 +42,12 @@ Next build base image for my_gateway
 
 Run gateway my_gateway and sensor s1
 
-    ./runContainer.sh HOST_PORT my_gateway
+    ./util/runContainer.sh HOST_PORT my_gateway
+
+NOTE:
+To stop and undeploy all the gateways, you can use:
+
+    ./util/stop-remove-all.sh
 
 6)Check deployment with GovOps
 
