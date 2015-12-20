@@ -1,5 +1,6 @@
 This is only for local deployment. For our testbed see: TODO 
-****NOTE: This manual assumes that the testbed runs on the same machine as the GovOps. In case the GovOps is deployed on different (sub)network in GovOps balancer.properties  you need to configure "nodes" with a public IP (127.0.0.1 will not work!) 
+
+***NOTE***: This manual assumes that the testbed runs on the same machine as the GovOps. In case the GovOps is deployed on different (sub)network in GovOps balancer.properties  you need to configure "nodes" with a public IP (127.0.0.1 will not work!) 
 
 Requires Docker installation. Optional MQTT brocker.
 
