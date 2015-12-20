@@ -33,7 +33,7 @@ GovOps supports configuring API invocations (to the underlying gateways) with un
 To configure a specific governance process with uncertainty considerations, you can do the following:
 
     POST ... /APIManager/governanceScope/setProcessProps/{procId}
-    and pass the configuration parameters in body as JSON
+    and pass the configuration parameters in body as JSON.
 
 This should be called at the begging of each governance process and it will create a statefull configuration for the process with `pocId`, so that it can be reused for the subsequent requests by that process (See below how to pass the process ID).
 
@@ -58,7 +58,8 @@ Rough governance scopes are used to support working with governance scopes under
 which should be passed for each request that needs to calculate a governance scope. For example, one can invoke
 
     POST ... APIManager/governanceScope/invokeScope/{procId}/{query}/{capaId}/{method}
-    passing the above config parameters in body as JSON 
+    passing the above config parameters in body as JSON  e.g.,
+    {"missing_data":"location=*&owner=?", "selection_strategy":"optimistic"}
 
 
 The procId is the aforementioned process ID and the other parameters are the same as described in the previous section.
